@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 720" width="1050" height="720">
+  <defs>
+    <linearGradient id="hwBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080c16"/>
+      <stop offset="100%" stop-color="#0e172a"/>
+    </linearGradient>
+    <linearGradient id="esp32Grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="mainsGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b91c1c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="sensorGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0369a1"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="relayGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#15803d"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+    <linearGradient id="driverGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6d28d9"/>
+      <stop offset="100%" stop-color="#9333ea"/>
+    </linearGradient>
+
+    <marker id="hwArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="hwArrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171"/>
+    </marker>
+    <marker id="hwArrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ade80"/>
+    </marker>
+
+    <filter id="hwShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1050" height="720" fill="url(#hwBg)" rx="16"/>
+  <rect x="15" y="15" width="1020" height="690" rx="14" fill="none" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Title -->
+  <g transform="translate(50, 30)">
+    <rect width="950" height="55" rx="10" fill="#0c172b" stroke="#0284c7" stroke-width="1.5" filter="url(#hwShadow)"/>
+    <text x="475" y="26" fill="#38bdf8" font-family="'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="800" text-anchor="middle" letter-spacing="2">SMART AC HARDWARE INTERCONNECT &amp; SIGNAL TOPOLOGY</text>
+    <text x="475" y="45" fill="#94a3b8" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" text-anchor="middle">Galvanic Transformer Isolation, ADC Voltage Conditioning, NPN Drivers &amp; Load Relays</text>
+  </g>
+
+  <!-- Block 1: AC Mains Supply & Load Bus (Top Left) -->
+  <g transform="translate(40, 115)">
+    <rect width="250" height="150" rx="12" fill="#1f1115" stroke="#ef4444" stroke-width="2" filter="url(#hwShadow)"/>
+    <rect x="0" y="0" width="250" height="26" rx="12" fill="url(#mainsGrad)"/>
+    <text x="125" y="18" fill="#ffffff" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">AC MAINS HIGH VOLTAGE (110V/230V)</text>
+    <text x="20" y="52" fill="#fca5a5" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700">⚡ Live (L) &amp; Neutral (N)</text>
+    <text x="20" y="75" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• 50Hz / 60Hz Sinusoidal Grid</text>
+    <text x="20" y="95" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Line Transient Swells &amp; Brownouts</text>
+    <text x="20" y="115" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Feeds: Sensor + Relay Contacts</text>
+    <text x="20" y="135" fill="#f87171" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700">DANGER: High Voltage Domain</text>
+  </g>
+
+  <!-- Block 2: ZMPT101B Sensor Module -->
+  <g transform="translate(40, 310)">
+    <rect width="250" height="155" rx="12" fill="#082338" stroke="#0284c7" stroke-width="2" filter="url(#hwShadow)"/>
+    <rect x="0" y="0" width="250" height="26" rx="12" fill="url(#sensorGrad)"/>
+    <text x="125" y="18" fill="#ffffff" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">ZMPT101B VOLTAGE SENSOR</text>
+    <text x="20" y="52" fill="#38bdf8" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700">Galvanic Transformer Isolation</text>
+    <text x="20" y="72" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• High-precision micro micro-CT</text>
+    <text x="20" y="92" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• On-board Op-Amp Conditioner</text>
+    <text x="20" y="112" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Multi-turn Trimpot for Peak Gain</text>
+    <text x="20" y="132" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Output: 0 - 3.3V centered @ 1.65V</text>
+  </g>
+
+  <!-- Block 3: Signal Conditioning Network -->
+  <g transform="translate(40, 505)">
+    <rect width="250" height="95" rx="10" fill="#131c2e" stroke="#334155" stroke-width="1.5" filter="url(#hwShadow)"/>
+    <text x="125" y="24" fill="#94a3b8" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">ADC BIAS &amp; FILTER NETWORK</text>
+    <text x="20" y="48" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• 100 Ω Series Resistor (Noise clamp)</text>
+    <text x="20" y="68" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• 10 kΩ Pulldown to Ground</text>
+    <text x="20" y="85" fill="#38bdf8" font-family="'Segoe UI', Roboto, sans-serif" font-size="10">Protects ESP32 SAR ADC Input</text>
+  </g>
+
+  <!-- Central Block: ESP32 CORE (Microcontroller Unit) -->
+  <g transform="translate(370, 115)">
+    <rect width="320" height="485" rx="16" fill="url(#esp32Grad)" stroke="#3b82f6" stroke-width="2.5" filter="url(#hwShadow)"/>
+    <rect x="0" y="0" width="320" height="34" rx="16" fill="#1e40af"/>
+    <text x="160" y="23" fill="#ffffff" font-family="'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="800" text-anchor="middle" letter-spacing="1">ESP32 MICROCONTROLLER</text>
+    
+    <!-- Sub-sections inside ESP32 -->
+    <g transform="translate(15, 45)">
+      <rect width="290" height="90" rx="8" fill="#0f172a" stroke="#1e293b"/>
+      <text x="145" y="20" fill="#38bdf8" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">True RMS Digital Signal Engine</text>
+      <text x="15" y="42" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• GPIO 34 (ADC1_CH6): Raw Waveform</text>
+      <text x="15" y="60" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• EmonLib RMS Integration (20 cycles)</text>
+      <text x="15" y="78" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Exponential Moving Average Filter</text>
+    </g>
+
+    <g transform="translate(15, 145)">
+      <rect width="290" height="90" rx="8" fill="#0f172a" stroke="#1e293b"/>
+      <text x="145" y="20" fill="#a855f7" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Non-Volatile Storage &amp; Protection Core</text>
+      <text x="15" y="42" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Preferences.h NVS Flash Memory</text>
+      <text x="15" y="60" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Trip Cutoff Logic (&lt;180V / &gt;240V)</text>
+      <text x="15" y="78" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• 60-Point FIFO Telemetry History</text>
+    </g>
+
+    <g transform="translate(15, 245)">
+      <rect width="290" height="105" rx="8" fill="#0f172a" stroke="#1e293b"/>
+      <text x="145" y="20" fill="#10b981" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Actuation &amp; Display Bus</text>
+      <text x="15" y="40" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• GPIO 27: Relay 1 Trigger (Active-LOW)</text>
+      <text x="15" y="58" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• GPIO 26: Relay 2 Trigger (Active-LOW)</text>
+      <text x="15" y="76" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• GPIO 13, 12, 14: Red/Yellow/Green LEDs</text>
+      <text x="15" y="94" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• GPIO 25: Buzzer | GPIO 21, 22: I2C LCD</text>
+    </g>
+
+    <g transform="translate(15, 360)">
+      <rect width="290" height="110" rx="8" fill="#0f172a" stroke="#1e293b"/>
+      <text x="145" y="20" fill="#f59e0b" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">2.4 GHz Wi-Fi &amp; HTTP Web Server</text>
+      <text x="15" y="40" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Port 80 Asynchronous Embedded Server</text>
+      <text x="15" y="58" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Live JSON API (/livedata, Chart.js)</text>
+      <text x="15" y="76" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• REST Manual Overrides &amp; Calibration</text>
+      <text x="15" y="94" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Dark-mode Glassmorphic Web Console</text>
+    </g>
+  </g>
+
+  <!-- Right Block 1: Dual Relay Isolation Module -->
+  <g transform="translate(760, 115)">
+    <rect width="250" height="150" rx="12" fill="#0f2619" stroke="#22c55e" stroke-width="2" filter="url(#hwShadow)"/>
+    <rect x="0" y="0" width="250" height="26" rx="12" fill="url(#relayGrad)"/>
+    <text x="125" y="18" fill="#ffffff" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">DUAL 5V RELAY MODULE</text>
+    <text x="20" y="50" fill="#86efac" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700">Active-LOW Optocoupler Trigger</text>
+    <text x="20" y="70" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Relay 1 (GPIO 27) ➔ AC Load 1 (Appliances)</text>
+    <text x="20" y="90" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Relay 2 (GPIO 26) ➔ AC Load 2 (Critical)</text>
+    <text x="20" y="110" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• 10A / 250V AC Contact Rating</text>
+    <text x="20" y="130" fill="#4ade80" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">Fast Sub-Cycle Isolation (&lt;10ms)</text>
+  </g>
+
+  <!-- Right Block 2: Transistor Driver Array & Indicators -->
+  <g transform="translate(760, 290)">
+    <rect width="250" height="155" rx="12" fill="#201138" stroke="#a855f7" stroke-width="2" filter="url(#hwShadow)"/>
+    <rect x="0" y="0" width="250" height="26" rx="12" fill="url(#driverGrad)"/>
+    <text x="125" y="18" fill="#ffffff" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">TRANSISTOR DRIVERS &amp; ALERTS</text>
+    <text x="20" y="50" fill="#d8b4fe" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700">4× BC547 NPN Drivers (1kΩ base)</text>
+    <text x="20" y="70" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Red LED (GPIO 13): Over-Voltage Alert</text>
+    <text x="20" y="90" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Yellow LED (GPIO 12): Under-Voltage</text>
+    <text x="20" y="110" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Green LED (GPIO 14): Normal Safe State</text>
+    <text x="20" y="130" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Active Buzzer (GPIO 25): Audible Siren</text>
+  </g>
+
+  <!-- Right Block 3: I2C LCD Local Telemetry -->
+  <g transform="translate(760, 470)">
+    <rect width="250" height="130" rx="12" fill="#13223f" stroke="#0284c7" stroke-width="2" filter="url(#hwShadow)"/>
+    <rect x="0" y="0" width="250" height="26" rx="12" fill="url(#sensorGrad)"/>
+    <text x="125" y="18" fill="#ffffff" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">16×2 I2C LCD DISPLAY (0x27)</text>
+    <text x="20" y="50" fill="#38bdf8" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700">PCF8574 Backpack Interface</text>
+    <text x="20" y="70" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• SDA ➔ GPIO 21 | SCL ➔ GPIO 22</text>
+    <text x="20" y="90" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Line 1: Live RMS Voltage (0.1V res)</text>
+    <text x="20" y="110" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="11">• Line 2: Status &amp; Trip Thresholds</text>
+  </g>
+
+  <!-- CONNECTING BUS LINES -->
+
+  <!-- Mains -> ZMPT101B -->
+  <line x1="165" y1="265" x2="165" y2="310" stroke="#ef4444" stroke-width="2.5" marker-end="url(#hwArrowRed)"/>
+
+  <!-- ZMPT101B -> ADC Bias Network -->
+  <line x1="165" y1="465" x2="165" y2="505" stroke="#38bdf8" stroke-width="2" marker-end="url(#hwArrow)"/>
+
+  <!-- ADC Bias Network -> ESP32 GPIO 34 -->
+  <path d="M 290 550 L 370 200" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#hwArrow)"/>
+  <text x="295" y="375" fill="#38bdf8" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700">Analog IN (GPIO 34)</text>
+
+  <!-- ESP32 -> Relay Module -->
+  <path d="M 690 375 L 725 375 L 725 190 L 760 190" fill="none" stroke="#22c55e" stroke-width="2" marker-end="url(#hwArrowGreen)"/>
+  <text x="695" y="275" fill="#4ade80" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700">Relay Trig (26, 27)</text>
+
+  <!-- ESP32 -> Drivers/LEDs -->
+  <path d="M 690 400 L 760 365" fill="none" stroke="#a855f7" stroke-width="2" marker-end="url(#hwArrow)"/>
+  <text x="695" y="425" fill="#c084fc" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700">LED/Buzzer (12-14, 25)</text>
+
+  <!-- ESP32 -> I2C LCD -->
+  <path d="M 690 420 L 725 420 L 725 535 L 760 535" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#hwArrow)"/>
+  <text x="695" y="490" fill="#38bdf8" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700">I2C (SDA 21, SCL 22)</text>
+
+  <!-- Footer Banner -->
+  <g transform="translate(50, 630)">
+    <rect width="950" height="50" rx="10" fill="#0d1b33" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="475" y="25" fill="#38bdf8" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle">COMPLETE GALVANIC &amp; OPTICAL ISOLATION GUARANTEED</text>
+    <text x="475" y="42" fill="#94a3b8" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" text-anchor="middle">ZMPT101B provides 4000V isolation between AC High Voltage and 3.3V Logic. Relays isolate load switches.</text>
+  </g>
+</svg>
