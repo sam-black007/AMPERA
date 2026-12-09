@@ -339,8 +339,6 @@ The ESP32 runs an onboard HTTP server on port 80 hosting a dark-mode glassmorphi
 
 ## 📦 Bill of Materials (BOM)
 
-![AMPERA contents chart](docs/assets/spec-chart.png)
-*Repository contents counted at blast time (firmware, boards, relay channels, media files).*
 
 | Component Description | Quantity | Package / Rating | Role in Circuit |
 |:---|:---:|:---:|:---|
