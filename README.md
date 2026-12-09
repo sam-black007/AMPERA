@@ -1,14 +1,14 @@
 # ⚡ Smart AC Voltage Monitoring and Protection System
 ### Dual-Core Intelligent Mains AC Protection Workcell with True RMS Sensing, Sub-Cycle Relay Isolation, Local I²C Telemetry & Real-Time Embedded Web Dashboard (ESP32 / Arduino Nano)
 
-[![Platform: ESP32 + Arduino](https://img.shields.io/badge/Architecture-ESP32%20%7C%20Arduino%20Nano-blue.svg?logo=arduino&logoColor=white)](https://github.com/sam-black007/smart-ac-voltage-monitoring-and-protection-system)
-[![Sensing: ZMPT101B True RMS](https://img.shields.io/badge/Sensing-ZMPT101B%20True%20RMS-00d4ff.svg)](https://github.com/sam-black007/smart-ac-voltage-monitoring-and-protection-system)
-[![Cut-Off: Sub-Cycle Relay](https://img.shields.io/badge/Protection-Sub--Cycle%20Relay%20Cut--off-brightgreen.svg)](https://github.com/sam-black007/smart-ac-voltage-monitoring-and-protection-system)
-[![Web Dashboard](https://img.shields.io/badge/Web%20Dashboard-ESP32%20WebServer%20%2B%20Chart.js-E67E22.svg)](https://github.com/sam-black007/smart-ac-voltage-monitoring-and-protection-system)
-[![Storage: Preferences NVS](https://img.shields.io/badge/Storage-ESP32%20NVS%20Flash-8e44ad.svg)](https://github.com/sam-black007/smart-ac-voltage-monitoring-and-protection-system)
+[![Platform: ESP32 + Arduino](https://img.shields.io/badge/Architecture-ESP32%20%7C%20Arduino%20Nano-blue.svg?logo=arduino&logoColor=white)](https://github.com/sam-black007/AMPERA)
+[![Sensing: ZMPT101B True RMS](https://img.shields.io/badge/Sensing-ZMPT101B%20True%20RMS-00d4ff.svg)](https://github.com/sam-black007/AMPERA)
+[![Cut-Off: Sub-Cycle Relay](https://img.shields.io/badge/Protection-Sub--Cycle%20Relay%20Cut--off-brightgreen.svg)](https://github.com/sam-black007/AMPERA)
+[![Web Dashboard](https://img.shields.io/badge/Web%20Dashboard-ESP32%20WebServer%20%2B%20Chart.js-E67E22.svg)](https://github.com/sam-black007/AMPERA)
+[![Storage: Preferences NVS](https://img.shields.io/badge/Storage-ESP32%20NVS%20Flash-8e44ad.svg)](https://github.com/sam-black007/AMPERA)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Status: Production Ready](https://img.shields.io/badge/Status-Production%20Hardened-00cc44.svg)](https://github.com/sam-black007/smart-ac-voltage-monitoring-and-protection-system)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/sam-black007/smart-ac-voltage-monitoring-and-protection-system/pulls)
+[![Status: Production Ready](https://img.shields.io/badge/Status-Production%20Hardened-00cc44.svg)](https://github.com/sam-black007/AMPERA)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/sam-black007/AMPERA/pulls)
 
 **Smart AC Voltage Monitoring and Protection System** is an industrial-grade, embedded power safeguard engineered to protect expensive household appliances and industrial equipment from damaging voltage sags, brownouts, surges, and swells. By sampling mains AC through a high-precision galvanic **ZMPT101B voltage transformer** and executing discrete **True RMS numerical integration** via `EmonLib`, the system detects grid aberrations within sub-cycle timing and commands **dual high-current isolation relays** to sever the line before equipment damage occurs.
 
@@ -17,6 +17,8 @@ The project features a **dual-microcontroller implementation**:
 2. **Bare-Metal Arduino Nano / UNO**: Ultra-compact, low-latency autonomous controller driving local 16×2/20×4 I²C LCD telemetry, audio buzzer siren, and solid-state or electromagnetic relays without requiring Wi-Fi connectivity.
 
 ---
+
+**At a glance:** 2 firmware baselines (ESP32 flagship + Arduino Nano) · ZMPT101B True-RMS sensing · sub-cycle dual-relay cut-off · live web telemetry (`/livedata`) · 9 diagram/media files
 
 ## 📸 Project Demonstration & Bench Test Setup
 
@@ -94,6 +96,9 @@ The project features a **dual-microcontroller implementation**:
 ---
 
 ## 📊 Detailed System Flowchart
+
+![AMPERA system architecture](docs/assets/architecture.png)
+*Summary diagram from the README/firmware: ZMPT101B sensing → True-RMS/EMA → trip bands → relay cut-off, with the ESP32 web console. For wiring, use the schematics below.*
 
 The following vector flowchart maps the closed-loop decision matrix executed by the microcontroller on every 1-second sampling tick:
 
@@ -334,6 +339,9 @@ The ESP32 runs an onboard HTTP server on port 80 hosting a dark-mode glassmorphi
 
 ## 📦 Bill of Materials (BOM)
 
+![AMPERA contents chart](docs/assets/spec-chart.png)
+*Repository contents counted at blast time (firmware, boards, relay channels, media files).*
+
 | Component Description | Quantity | Package / Rating | Role in Circuit |
 |:---|:---:|:---:|:---|
 | **ESP32 Dev Module** | 1 | 30-Pin / 38-Pin NodeMCU ESP-WROOM-32 | Central controller, Wi-Fi web server, NVS |
@@ -414,7 +422,7 @@ To calibrate the ZMPT101B module for your local AC grid:
 ## 📁 Repository Structure
 
 ```
-smart-ac-voltage-monitoring-and-protection-system/
+AMPERA/
 ├── voltage_monitor.ino                    # ESP32 flagship firmware (Wi-Fi + Web Dashboard + NVS)
 ├── arduino_nano/
 │   └── over_under_voltage_protection.ino  # Standalone Arduino Nano / UNO firmware
